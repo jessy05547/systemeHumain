@@ -13,13 +13,13 @@ return new class extends Migration
     {
         Schema::create('employe', function (Blueprint $table) {
             $table->id();
-            $table->unsignedInteger('matricule')->unique();
             $table->string('nom', 100);
             $table->string('prenom', 100);
             $table->date('date_naissance');
             $table->string('sexe', 20);
             $table->string('adresse', 200);
             $table->unsignedInteger('telephone')->unique();
+            $table->unsignedInteger('matricule')->unique();
             $table->date('date_embauche');
             $table->foreignId('id_post')
                 ->constrained('post')

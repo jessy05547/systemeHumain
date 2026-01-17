@@ -8,4 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class role extends Model
 {
     use HasFactory;
+    protected $table = 'role';
+    protected $fillable = ['nom_role'];
 }

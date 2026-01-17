@@ -12,8 +12,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
+        // Seed roles first (required for users)
+        $this->call([
+            RoleSeeder::class,
+            UtilisateurSeeder::class,
+        ]);
 
+        // Optionally seed users
+        // \App\Models\User::factory(10)->create();
         // \App\Models\User::factory()->create([
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
