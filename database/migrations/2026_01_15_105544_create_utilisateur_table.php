@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('prenom_user', 150);
             $table->string('email', 150)->unique();
             $table->string('password', 255);
-            $table->string('statut', 150);
+            $table->string('statut', 150)->default('inactive');
             $table->foreignId('id_role')
                 ->constrained('role')
                 ->cascadeOnDelete();

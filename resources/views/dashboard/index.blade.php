@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/employe.css') }}">
     <title>@yield('title', 'Dashboard - Système Humain')</title>
 </head>
 <body>
@@ -13,12 +14,12 @@
         <header class="dashboard-header">
             <div class="header-content">
                 <div class="header-left">
-                    <h1 class="dashboard-logo">Système Humain</h1>
+                    <h1 class="dashboard-logo">SIGRH</h1>
                 </div>
                 <div class="header-right">
                     <nav class="header-nav">
                         <a href="{{ route('dashboard') }}" class="nav-link">Accueil</a>
-                        <a href="#" class="nav-link">Employés</a>
+                        <a href="{{ route('employe.liste') }}" class="nav-link">Employés</a>
                         <a href="#" class="nav-link">Présence</a>
                         <a href="#" class="nav-link">Congés</a>
                     </nav>
@@ -55,7 +56,7 @@
 
         <!-- Footer -->
         <footer class="dashboard-footer">
-            <p>&copy; 2026 Système Humain. Tous droits réservés.</p>
+            <p>&copy; 2026 Système d'Intégrité de la Gestion de Ressource Humain. Tous droits réservés.</p>
         </footer>
     </div>
 </body>

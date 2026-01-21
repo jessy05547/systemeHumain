@@ -12,11 +12,30 @@ class employe extends Model
     protected $fillable = [
         'nom',
         'prenom',
+        'email',
         'date_naissance',
         'sexe',
         'adresse',
         'telephone',
         'matricule',
-        'date_embauche' 
+        'date_embauche',
+        'id_departement',
+        'id_post'
     ];
+
+    /**
+     * Relation avec le département
+     */
+    public function departement()
+    {
+        return $this->belongsTo(departement::class, 'id_departement');
+    }
+
+    /**
+     * Relation avec le poste
+     */
+    public function poste()
+    {
+        return $this->belongsTo(post::class, 'id_post');
+    }
 }

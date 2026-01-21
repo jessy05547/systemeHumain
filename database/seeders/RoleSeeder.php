@@ -17,6 +17,6 @@ class RoleSeeder extends Seeder
         role::create(['nom_role' => 'Manager']);
         role::create(['nom_role' => 'Superviseur']);
         role::create(['nom_role' => 'Responsable RH']);
-        // role::create(['nom_role' => 'Employé']);
+        role::create(['nom_role' => 'Employé']);
     }
 }

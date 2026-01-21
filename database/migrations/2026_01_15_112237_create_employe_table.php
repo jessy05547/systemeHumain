@@ -18,6 +18,7 @@ return new class extends Migration
             $table->date('date_naissance');
             $table->string('sexe', 20);
             $table->string('adresse', 200);
+            $table->string('email', 150)->unique();
             $table->unsignedInteger('telephone')->unique();
             $table->unsignedInteger('matricule')->unique();
             $table->date('date_embauche');

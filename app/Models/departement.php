@@ -8,4 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class departement extends Model
 {
     use HasFactory;
+    protected $table = 'departement';
+    protected $fillable = ['nom_departement', 'description'];
 }

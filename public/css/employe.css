@@ -1,0 +1,366 @@
+/* EMPLOYE STYLES */
+
+/* AJOUTER EMPLOYÉ */
+.employe-parent {
+    width: 100%;
+}
+
+.employe-card-parent {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 4px 20px rgba(1, 38, 25, 0.1);
+    max-width: 1000px;
+    margin: 0 auto;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.employe-title {
+    color: #022840;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.employe-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #074073, #07c7f2);
+    margin: 15px auto 30px;
+}
+
+#employe-form {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.employe-iden {
+    width: 100%;
+    position: relative;
+}
+
+.employe-iden label {
+    display: block;
+    color: #074073;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+#employe-input,
+select[name="id_departement"],
+select[name="id_poste"],
+select[name="id_role"] {
+    width: 100%;
+    height: 45px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+    outline: none;
+    background: #f8f9fa;
+    color: #022840;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#employe-input:focus,
+select[name="id_departement"]:focus,
+select[name="id_poste"]:focus,
+select[name="id_role"]:focus {
+    border-color: #074073;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(37, 64, 54, 0.1);
+}
+
+#employe-input::placeholder {
+    color: #056cf2;
+}
+
+select[name="id_departement"],
+select[name="id_poste"],
+select[name="id_role"] {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 20px;
+    padding-right: 35px;
+    color: #074073;
+}
+
+select[name="id_departement"] option,
+select[name="id_poste"] option,
+select[name="id_role"] option {
+    color: #022840;
+    background: #f8f9fa;
+}
+
+.employe-iden input[type="radio"] {
+    margin: 0 8px 0 0;
+    cursor: pointer;
+    accent-color: #074073;
+}
+
+.employe-iden input[type="radio"] + label {
+    display: inline;
+    font-weight: 500;
+    margin: 0 20px 0 0;
+    margin-bottom: 0;
+}
+
+/* Genre Selection */
+.employe-iden:has(input[type="radio"]) {
+    display: block;
+}
+
+.employe-iden:has(input[type="radio"]) label:first-of-type {
+    display: block;
+    margin-bottom: 15px;
+}
+
+.employe-iden:has(input[type="radio"]) label:not(:first-of-type) {
+    display: inline-block;
+}
+
+.employe-iden:last-child {
+    grid-column: 1 / -1;
+    margin-top: 15px;
+}
+
+#employe-submit-btn {
+    width: 100%;
+    height: 50px;
+    background: linear-gradient(135deg, #074073, #0f5fa6);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(37, 64, 54, 0.3);
+}
+
+#employe-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(37, 64, 54, 0.4);
+    background: linear-gradient(135deg, #0f5fa6, #074073);
+}
+
+#employe-submit-btn:active {
+    transform: translateY(0);
+}
+
+/* LISTE EMPLOYÉS */
+.employe-liste-parent {
+    width: 100%;
+}
+
+.employe-liste-title {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: left;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.employe-liste-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #074073, #07c7f2);
+}
+
+.employe-liste-table {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(1, 38, 25, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.employe-liste-table thead {
+    background: linear-gradient(135deg, #074073, #0f5fa6);
+}
+
+.employe-liste-table thead tr {
+    border-bottom: 2px solid #056cf2;
+}
+
+.employe-liste-table thead th {
+    color: #fff;
+    padding: 18px 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+}
+
+.employe-liste-table tbody tr {
+    border-bottom: 1px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.employe-liste-table tbody tr:hover {
+    background: rgba(37, 64, 54, 0.05);
+}
+
+.employe-liste-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.employe-liste-table tbody td {
+    color: #074073;
+    padding: 15px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.employe-liste-table tbody td:first-child {
+    font-weight: 600;
+    color: #022840;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .employe-liste-table {
+        font-size: 13px;
+    }
+
+    .employe-liste-table th,
+    .employe-liste-table td {
+        padding: 12px 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .employe-card-parent {
+        padding: 30px 20px;
+    }
+
+    #employe-form {
+        grid-template-columns: 1fr;
+    }
+
+    .employe-title {
+        font-size: 24px;
+    }
+
+    #employe-input,
+    select[name="id_departement"],
+    select[name="id_poste"],
+    select[name="id_role"] {
+        height: 42px;
+        font-size: 13px;
+    }
+
+    #employe-submit-btn {
+        height: 45px;
+        font-size: 15px;
+    }
+
+    /* Liste employés responsive */
+    .employe-liste-title {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .employe-liste-table {
+        font-size: 12px;
+        overflow-x: auto;
+        display: block;
+    }
+
+    .employe-liste-table thead,
+    .employe-liste-table tbody,
+    .employe-liste-table tr,
+    .employe-liste-table td {
+        display: block;
+    }
+
+    .employe-liste-table thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    .employe-liste-table tbody tr {
+        margin-bottom: 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    .employe-liste-table tbody td {
+        padding: 8px 0;
+        padding-left: 50%;
+        position: relative;
+        border: none;
+        white-space: normal;
+    }
+
+    .employe-liste-table tbody td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        font-weight: 600;
+        color: #074073;
+        width: 45%;
+    }
+}
+
+/* Loading & Empty States */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #07c7f2;
+}
+
+.empty-state h3 {
+    color: #074073;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.empty-state p {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.btn-add-employe {
+    display: inline-block;
+    background: linear-gradient(135deg, #074073, #0f5fa6);
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(37, 64, 54, 0.3);
+}
+
+.btn-add-employe:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(37, 64, 54, 0.4);
+}

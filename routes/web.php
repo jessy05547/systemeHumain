@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\ContUtulisateur;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\ContEmploye;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -27,7 +27,13 @@ Route::middleware('guest')->group(function () {
 });
 
 // Routes protégées (session requise)
-Route::middleware('web')->group(function () {
+Route::middleware('check.session')->group(function () {
     Route::get('/dashboard', [ContUtulisateur::class, 'dashboard'])->name('dashboard');
     Route::post('/logout', [ContUtulisateur::class, 'logout'])->name('logout');
+});
+// Routes pour la gestion des employés (Tous les utilisateurs connectés)
+Route::middleware('check.session')->group(function () {
+    Route::get('/employe/ajout', [ContEmploye::class, 'viewEmployeForm'])->name('employe.ajout');
+    Route::post('/employe/ajout', [ContEmploye::class, 'storeEmploye'])->name('employe.store');
+    Route::get('/employe/liste', [ContEmploye::class, 'viewEmployeList'])->name('employe.liste');
 });

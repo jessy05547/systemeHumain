@@ -33,7 +33,7 @@ class ContUtulisateur extends Controller
             'prenom_user'=>$validated['prenom_user'],
             'email'=>$validated['email'],
             'password'=>bcrypt($validated['password']),
-            'statut'=>'activer',
+            'statut'=>'inactive',
             'id_role'=>$validated['id_role']
         ]);
         return redirect('/auth/login')->with('success', 'Enregistrement réussi! Veuillez attendre l\'activation de votre compte.');
@@ -56,14 +56,14 @@ class ContUtulisateur extends Controller
         }
 
         // Vérifier le statut (doit être actif)
-        if ($user->statut !== 'activer') {
+        if ($user->statut !== 'active') {
             return back()->withErrors([
                 'email' => 'Votre compte n\'est pas activé. Veuillez contacter un administrateur.'
             ])->onlyInput('email');
         }
 
-        // Mettre à jour le statut à "activer" (en cas de déconnexion précédente)
-        $user->update(['statut' => 'activer']);
+        // Mettre à jour le statut à "active"
+        $user->update(['statut' => 'active']);
 
         // Créer la session
         $request->session()->put('utilisateur_id', $user->id);
@@ -78,9 +78,9 @@ class ContUtulisateur extends Controller
         // Récupérer l'ID de l'utilisateur avant de détruire la session
         $userId = session('utilisateur_id');
 
-        // Mettre à jour le statut à "désactiver"
+        // Mettre à jour le statut à "inactive"
         if ($userId) {
-            utilisateur::find($userId)->update(['statut' => 'désactiver']);
+            utilisateur::find($userId)->update(['statut' => 'inactive']);
         }
 
         // Détruire la session
@@ -89,10 +89,6 @@ class ContUtulisateur extends Controller
     }
 
     public function dashboard(){
-        if (!session()->has('utilisateur_id')) {
-            return redirect('/auth/login');
-        }
-
         return view('dashboard.index');
     }
 }
