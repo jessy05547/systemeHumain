@@ -1,5 +1,5 @@
 <?php return array (
-  'laravel/sail' => 
+'laravel/sail' => 
   array (
     'providers' => 
     array (

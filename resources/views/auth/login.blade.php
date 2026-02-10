@@ -42,5 +42,15 @@
             </div>
         </div>
     </div>
+    <script>
+        try{
+            history.pushState(null,null,location.href);
+            window.addEventListener('popstate', function (){
+                location.replace("{{ route('auth.login') }}")
+            });
+        }catch (e) {
+
+        }
+    </script>
 </body>
 </html>

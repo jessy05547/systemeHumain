@@ -33,12 +33,11 @@ class ContUtulisateur extends Controller
             'prenom_user'=>$validated['prenom_user'],
             'email'=>$validated['email'],
             'password'=>bcrypt($validated['password']),
-            'statut'=>'inactive',
+            'statut'=>'active',
             'id_role'=>$validated['id_role']
         ]);
         return redirect('/auth/login')->with('success', 'Enregistrement réussi! Veuillez attendre l\'activation de votre compte.');
     }
-
     public function login(Request $request){
         $credentials = $request->validate([
             'email' => 'required|email',
@@ -47,6 +46,7 @@ class ContUtulisateur extends Controller
 
         // Trouver l'utilisateur
         $user = utilisateur::where('email', $credentials['email'])->first();
+
 
         // Vérifier que l'utilisateur existe et le mot de passe
         if (!$user || !Hash::check($credentials['password'], $user->password)) {
@@ -57,13 +57,13 @@ class ContUtulisateur extends Controller
 
         // Vérifier le statut (doit être actif)
         if ($user->statut !== 'active') {
+            $user->update(['statut' => 'active']);
             return back()->withErrors([
                 'email' => 'Votre compte n\'est pas activé. Veuillez contacter un administrateur.'
             ])->onlyInput('email');
         }
-
         // Mettre à jour le statut à "active"
-        $user->update(['statut' => 'active']);
+       
 
         // Créer la session
         $request->session()->put('utilisateur_id', $user->id);
@@ -77,17 +77,16 @@ class ContUtulisateur extends Controller
     public function logout(Request $request){
         // Récupérer l'ID de l'utilisateur avant de détruire la session
         $userId = session('utilisateur_id');
-
+        
         // Mettre à jour le statut à "inactive"
         if ($userId) {
             utilisateur::find($userId)->update(['statut' => 'inactive']);
         }
-
+        session_unset();
         // Détruire la session
         $request->session()->flush();
         return redirect('/auth/login')->with('success', 'Déconnexion réussie!');
     }
-
     public function dashboard(){
         return view('dashboard.index');
     }
