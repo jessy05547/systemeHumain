@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Roboto:wght@400;700&display=swap');
+
+:root {
+    --model-bg: #f4f6fb;
+    --model-primary: #1a2238;
+    --model-secondary: #9daaf2;
+    --model-accent: #ff6a3d;
+    --model-white: #fff;
+    --model-gray: #eaeaea;
+    --model-shadow: 0 4px 24px rgba(26,34,56,0.08);
+    --model-radius: 1.5rem;
+    --model-font-main: 'Inter', 'Roboto', Arial, sans-serif;
+    --model-font-title: 'Inter', 'Roboto', Arial, sans-serif;
+}
+
+body {
+    background: var(--model-bg) !important;
+    font-family: var(--model-font-main) !important;
+    color: var(--model-primary) !important;
+}
+
+.dashboard-header {
+    background: var(--model-primary) !important;
+    color: var(--model-white) !important;
+    box-shadow: var(--model-shadow);
+    border-radius: var(--model-radius);
+    margin: 2rem 0 2rem 2rem;
+    min-width: 220px;
+    max-width: 320px;
+    width: 16vw;
+    padding: 2.5rem 1.5rem 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: fixed;
+    height: calc(100vh - 4rem);
+    left: 0;
+    top: 0;
+}
+
+.dashboard-logo {
+    font-family: var(--model-font-title);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--model-accent);
+    margin-bottom: 2.5rem;
+    letter-spacing: 2px;
+}
+
+.header-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+}
+
+.nav-link {
+    color: var(--model-secondary) !important;
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.7rem 1.2rem;
+    border-radius: 0.8rem;
+    transition: background 0.2s, color 0.2s;
+    font-family: var(--model-font-main);
+}
+
+.nav-link:hover, .nav-link:focus {
+    background: var(--model-accent);
+    color: var(--model-white) !important;
+}
+
+.header-user {
+    margin-top: auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.user-name {
+    color: var(--model-secondary) !important;
+    font-weight: 700;
+    font-size: 1.05rem;
+    font-family: var(--model-font-main);
+}
+
+.logout-btn {
+    background: var(--model-accent);
+    color: var(--model-white) !important;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 1.2rem;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: var(--model-font-main);
+    transition: background 0.2s;
+    cursor: pointer;
+}
+
+.logout-btn:hover, .logout-btn:focus {
+    background: #ff8c5a;
+}
+
+.dashboard-container {
+    margin-left: 18vw;
+    padding: 3rem 3.5rem 2rem 3.5rem;
+    min-height: 100vh;
+    background: var(--model-bg);
+    border-radius: var(--model-radius);
+    box-shadow: var(--model-shadow);
+}
+
+.dashboard-main {
+    background: var(--model-white);
+    border-radius: var(--model-radius);
+    box-shadow: var(--model-shadow);
+    padding: 2.5rem 2.5rem 2rem 2.5rem;
+    min-height: 70vh;
+}
+
+.welcome-box {
+    background: var(--model-secondary);
+    color: var(--model-primary);
+    border-radius: 1rem;
+    padding: 2rem 2.5rem;
+    margin-top: 2rem;
+    box-shadow: 0 2px 12px rgba(157,170,242,0.08);
+    text-align: center;
+}
+
+.welcome-box h2 {
+    font-family: var(--model-font-title);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--model-primary);
+    margin-bottom: 1rem;
+}
+
+.dashboard-footer {
+    background: transparent;
+    color: var(--model-primary);
+    text-align: center;
+    padding: 2rem 0 0 0;
+    font-size: 0.95rem;
+    margin-top: 2rem;
+}
+
+.success-message {
+    background: #e6fff2;
+    color: #1a7f5a;
+    border-radius: 0.7rem;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(26,127,90,0.08);
+}
+
+@media (max-width: 1024px) {
+    .dashboard-header {
+        min-width: 160px;
+        max-width: 220px;
+        padding: 1.5rem 1rem;
+    }
+    .dashboard-container {
+        margin-left: 20vw;
+        padding: 2rem 1.5rem;
+    }
+    .dashboard-main {
+        padding: 1.2rem 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-header {
+        position: static;
+        width: 100%;
+        height: auto;
+        margin: 0 0 2rem 0;
+        border-radius: 0 0 var(--model-radius) var(--model-radius);
+    }
+    .dashboard-container {
+        margin-left: 0;
+        padding: 1rem 0.5rem;
+    }
+}

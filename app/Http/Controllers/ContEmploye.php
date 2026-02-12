@@ -31,10 +31,7 @@ class ContEmploye extends Controller
             'roles' => $roles
         ]);
     }
-    // public function storeEmploye(Request $request)
-    // {
-        
-    // }
+    
     public function storeEmploye(Request $request)
 {
     if (!session()->has('utilisateur_id')) {
@@ -59,9 +56,9 @@ class ContEmploye extends Controller
     ]);
 
     // Stocker la photo
-    $photoPath = $request->file('photo')->store('photos_employes', 'app/public');
+    $photoPath = $request->file('photo')->store('photos_employes', 'app/public/photos_employes');
 
-    // Créer l'employé sans encore les colonnes face_...
+    // Créer l'employé
     $employe = Employe::create([
         'nom' => $validated['nom_employe'],
         'prenom' => $validated['prenom_employe'],
@@ -75,46 +72,11 @@ class ContEmploye extends Controller
         'id_departement' => $validated['id_departement'],
         'id_post' => $validated['id_poste'],
         'id_utilisateur' => $request->session()->get('utilisateur_id'),
-        'photo_path' => $photoPath,
-        'face_active' => 0, // par défaut
+        'photo_path' => $photoPath
     ]);
-
-    // Envoyer la photo au serveur IA
-    ########
-
-    $photoFullPath = storage_path('app/public/' . $photoPath);
-    try {
-        $response = Http::attach(
-            'photo', file_get_contents($photoFullPath), basename($photoFullPath)
-        )->post('http://127.0.0.1:8001/api/enroll-face', [
-            'employe_id' => $employe->id,
-        ]);
-
-        if ($response->successful()) {
-            $data = $response->json();
-            // Mettre à jour les colonnes face_...
-            $employe->update([
-                'face_encoding' => base64_decode($data['face_encoding'] ?? ''), // blob
-                'face_active' => 1,
-                'face_version' => $data['face_version'] ?? null,
-                'face_hash' => $data['face_hash'] ?? null,
-                'face_enrolled_at' => now(),
-                'face_enrolled_by' => session('utilisateur_id'),
-            ]);
-        } else {
-            // Log si l'IA renvoie une erreur
-            Log::error("Erreur serveur IA pour employé {$employe->id}: " . $response->body());
-        }
-    } catch (\Exception $e) {
-        Log::error("Impossible de contacter le serveur IA: " . $e->getMessage());
-    }
-
-    return redirect()->route('employe.liste')->with('success', 'Employé ajouté et photo envoyée au serveur IA.');
+    return redirect()->route('employe.liste')->with('success', 'Employé ajouté avec succès');
 }
 
-
-    
-    
     public function viewEmployeList(Request $request)
     {
         // Vérifier si l'utilisateur est connecté
@@ -131,28 +93,4 @@ class ContEmploye extends Controller
         
         return view('employe.liste', ['employes' => $employes]);
     }
-    public function scanner(){
-        return view('presence.scanner');
-    }
-
-    public function savePhoto(Request $request)
-    {
-        if (!session()->has('utilisateur_id')) {
-            return response()->json(['error' => 'Non autorisé'], 401);
-        }
-
-        // Validation du fichier image
-        $validated = $request->validate([
-            'photo' => 'required|image|mimes:jpg,jpeg,png|max:2048'
-        ]);
-
-        // Stocker la photo
-        $photoPath = $request->file('photo')->store('photos_employes', 'public');
-
-        return response()->json([
-            'success' => true,
-            'photo_path' => $photoPath
-        ]);
-    }
-    
 }

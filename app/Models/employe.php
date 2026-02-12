@@ -20,14 +20,7 @@ class Employe extends Model
         'id_post',
         'id_departement',
         'id_utilisateur',
-        // Colonnes reconnaissance faciale
-        'photo_path',
-        'face_encoding',
-        'face_active',
-        'face_version',
-        'face_hash',
-        'face_enrolled_at',
-        'face_enrolled_by'
+        // ...existing code...
     ];
 
     protected $casts = [

@@ -1,0 +1,11 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="door-group">
+    <rect id="door" x="16" y="8" width="32" height="48" rx="4" fill="#8B5C2B" stroke="#6B3A0F" stroke-width="2"/>
+    <rect id="door-open" x="16" y="8" width="32" height="48" rx="4" fill="#C9A86B" stroke="#6B3A0F" stroke-width="2" opacity="0"/>
+    <circle id="handle" cx="44" cy="32" r="3" fill="#FFD700" stroke="#6B3A0F" stroke-width="1"/>
+    <g id="person" opacity="0">
+      <circle cx="32" cy="40" r="6" fill="#FAD7B6"/>
+      <rect x="28" y="46" width="8" height="10" rx="2" fill="#3B82F6"/>
+    </g>
+  </g>
+</svg>

@@ -17,21 +17,7 @@
 
     <!-- Autres champs... -->
 
-    <div class="form-group">
-        <label for="photo">Photo de référence * (pour reconnaissance faciale)</label>
-        <input type="file" name="photo" id="photo" class="form-control" accept="image/jpeg,image/png,image/jpg" required>
-        <small class="form-text text-muted">
-            Format accepté: JPG, PNG (max 2MB) - Cette photo sera utilisée pour la reconnaissance faciale
-        </small>
-        @error('photo')
-            <span class="text-danger">{{ $message }}</span>
-        @enderror
-    </div>
-
-    <!-- Prévisualisation de la photo -->
-    <div class="form-group">
-        <img id="photo-preview" src="#" alt="Prévisualisation" style="display:none; max-width: 200px; border-radius: 10px;">
-    </div>
+    <!-- ...existing code... -->
 
     <button type="submit" class="btn btn-primary">Enregistrer l'employé</button>
 </form>

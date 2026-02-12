@@ -35,8 +35,6 @@ Route::middleware('check.session')->group(function () {
 Route::middleware('check.session')->group(function () {
     Route::get('/employe/ajout', [ContEmploye::class, 'viewEmployeForm'])->name('employe.ajout');
     Route::post('/employe/ajout', [ContEmploye::class, 'storeEmploye'])->name('employe.store');
-    Route::post('/employe/save-photo', [ContEmploye::class, 'savePhoto'])->name('employe.savePhoto');
     Route::get('/employe/liste', [ContEmploye::class, 'viewEmployeList'])->name('employe.liste');
 });
-Route::post('/employe/enroller', [ContEmploye::class, 'enrollFace'])->name('employe.enrollFace');
-route::get('/presence/scanner', [ContEmploye::class, 'scanner'])->name('presence.scanner');
+
